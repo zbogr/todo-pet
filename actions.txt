@@ -1,2 +1,4 @@
 1. installed react, next.js, tailwind, typescript
 2. installed nest.js, typescript, 
+3. initial .ignore files
+4. 
