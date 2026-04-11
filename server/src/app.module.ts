@@ -1,18 +1,24 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost', // або '127.0.0.1'
+      host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'pass', // той самий пароль, що задавав при запуску
+      password: 'pass',
       database: 'todo_app',
       autoLoadEntities: true,
       synchronize: true,
     }),
+    AuthModule,
+    UsersModule,
+    TasksModule,
   ],
 })
 export class AppModule {}
